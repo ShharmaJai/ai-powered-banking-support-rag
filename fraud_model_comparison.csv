@@ -1,0 +1,5 @@
+,Baseline Model,Revised Model
+accuracy,1.0,0.965
+balanced_accuracy,1.0,0.8659224373510088
+roc_auc,1.0,0.9359846502703646
+average_precision,1.0,0.8593347634297243

@@ -1,0 +1,159 @@
+id,question,expected_intent,expected_risk,reference_answer,reference_action,policy_ref,predicted_intent,intent_confidence,sentiment,predicted_risk,support_priority,generated_answer,suggested_actions,evidence_status,retrieved_sources,supporting_sources,supporting_evidence,latency_seconds,intent_correct,risk_correct,semantic_similarity
+QA001,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",Fraud/Unauthorized,High,"Please report immediately via our 24x7 helpline or mobile app. We will block your card, raise a dispute, and if reported within 3 working days, you have zero liability under RBI guidelines. A provisional credit will be issued within 10 working days.","Block card, raise dispute, escalate to fraud team","Fraud Handling Policy §3, §4",Fraud/Unauthorized,0.9791,Negative,High,High,"Contact your bank immediately through its official channels. Do not share any further OTPs, PINs, CVVs or passwords.
+
+The exact status of the transaction cannot be verified. The customer should report the unauthorized transaction immediately through the bank’s official channels, such as the toll‑free helpline, the mobile banking app’s “Report Fraud” feature, or by visiting a branch. The bank will investigate the claim and take appropriate action.","Contact the bank immediately through official support channels | Report the suspected security incident for review | Ask the bank whether protective account or card measures are necessary | Do not share OTP, PIN, CVV or passwords",supported,fraud_handling_policy.txt,fraud_handling_policy.txt,"fraud_handling_policy.txt
+2. DEFINITIONS
+2.1 Unauthorized Transaction: Any debit from a customer account not initiated or authorized by the account holder.
+2.2 Card-Present Fraud: Fraudulent transaction using physical card at POS or ATM.
+2.3 Card-Not-Present (CNP) Fraud: Online or MOTO transactions without physical card.
+2.4 Account Takeover: Unauthorized access to customer banking credentials.
+
+fraud_handling_policy.txt
+3. CUSTOMER REPORTING CHANNELS
+   - Toll-free helpline: 1800-XXX-XXXX (24x7)
+   - Mobile banking application → Report Fraud
+   - Nearest branch
+   - Written complaint to nodal officer",1.54,True,True,0.3073969781398773
+QA002,How long does fraud investigation take?,Fraud/Unauthorized,Medium,Fraud investigations are completed within 30-45 working days. You will receive updates every 7 days. A provisional credit may be applied within 10 working days for eligible cases.,Update customer with reference number,Fraud Handling Policy §4,Fraud/Unauthorized,0.4333,Neutral,Low,Low,"The investigation typically takes 30-45 working days, according to sample policy guidelines.",Request further non-sensitive details about the issue | Recommend contacting official banking support,supported,fraud_handling_policy.txt,fraud_handling_policy.txt,"fraud_handling_policy.txt
+4.4 Investigation completion: 30-45 working days.",1.48,True,False,0.6380008459091187
+QA003,Someone used my OTP to transfer money. Can I get a refund?,Fraud/Unauthorized,High,"If the OTP was shared voluntarily, liability may apply per RBI guidelines. If it was obtained through phishing/vishing, report immediately. Our fraud team will investigate. Account access will be suspended immediately for safety.","Suspend account access, escalate to fraud team, advise FIR","Fraud Handling Policy §3.2, §6",Fraud/Unauthorized,0.4852,Negative,High,High,"Contact your bank immediately through its official channels. Do not share any further OTPs, PINs, CVVs or passwords.
+
+I do not have sufficient applicable policy information to provide further reliable guidance.","Contact the bank immediately through official support channels | Report the suspected security incident for review | Ask the bank whether protective account or card measures are necessary | Do not share OTP, PIN, CVV or passwords",unsupported,01_support_tickets.csv,,,1.6,True,True,0.5876809358596802
+QA004,Multiple small transactions are showing up that I didn't make,Fraud/Unauthorized,High,Multiple micro-transactions could indicate card skimming or credential compromise. Your card will be blocked immediately. A new card will be dispatched and a police complaint (FIR) will be filed on your behalf. Please do not use existing card.,"Block card, dispatch new card, file FIR",Fraud Handling Policy §5 High Risk,Fraud/Unauthorized,0.8767,Negative,High,High,"Contact your bank immediately through its official channels. Do not share any further OTPs, PINs, CVVs or passwords.
+
+The exact status of those transactions cannot be verified here. They appear to be unauthorized transactions, which the policy defines as any debit from a customer account not initiated or authorized by the account holder. To address this, report the activity through the bank’s official channels: call the toll‑free helpline listed on the bank’s website, use the mobile banking app’s “Report Fraud” feature, visit a nearby branch, or submit a written complaint to the nodal officer.","Contact the bank immediately through official support channels | Report the suspected security incident for review | Ask the bank whether protective account or card measures are necessary | Do not share OTP, PIN, CVV or passwords",supported,"01_support_tickets.csv, fraud_handling_policy.txt",fraud_handling_policy.txt,"fraud_handling_policy.txt
+3. CUSTOMER REPORTING CHANNELS
+   - Toll-free helpline: 1800-XXX-XXXX (24x7)
+   - Mobile banking application → Report Fraud
+   - Nearest branch
+   - Written complaint to nodal officer
+
+fraud_handling_policy.txt
+2. DEFINITIONS
+2.1 Unauthorized Transaction: Any debit from a customer account not initiated or authorized by the account holder.
+2.2 Card-Present Fraud: Fraudulent transaction using physical card at POS or ATM.
+2.3 Card-Not-Present (CNP) Fraud: Online or MOTO transactions without physical card.
+2.4 Account Takeover: Unauthorized access to customer banking credentials.",4.23,True,True,0.40944457054138184
+QA005,I received an OTP I didn't request. Is my account safe?,Fraud/Unauthorized,High,An unrequested OTP could indicate a fraud attempt or SIM swap. Your account has been placed under temporary hold. Please change your mobile banking PIN immediately and visit the nearest branch with ID proof.,"Suspend account, advise branch visit, reset credentials","Fraud Handling Policy §5, §6.2",Fraud/Unauthorized,0.3905,Negative,High,High,"Contact your bank immediately through its official channels. Do not share any further OTPs, PINs, CVVs or passwords.
+
+I do not have sufficient applicable policy information to provide further reliable guidance.","Contact the bank immediately through official support channels | Report the suspected security incident for review | Ask the bank whether protective account or card measures are necessary | Do not share OTP, PIN, CVV or passwords",unsupported,01_support_tickets.csv,,,11.29,True,True,0.5452982187271118
+QA006,What is the minimum CIBIL score required for a personal loan?,Loan,Low,"The minimum CIBIL score for a personal loan is 720. A higher score may qualify you for better interest rates ranging from 10.5% to 18% p.a. If your score is below 720, we recommend clearing existing dues and reapplying after 6 months.","Share eligibility criteria, suggest credit improvement steps",Loan Processing Policy §2.2,Loan,0.9551,Neutral,Low,Low,The minimum CIBIL score required for a personal loan is 720.,Review the applicable loan processing requirements | Contact official loan support to verify the application status,supported,loan_processing_policy.txt,loan_processing_policy.txt,"loan_processing_policy.txt
+2. ELIGIBILITY CRITERIA
+2.1 Minimum age: 21 years; Maximum age at loan maturity: 65 years (salaried), 70 years (self-employed)
+2.2 Minimum CIBIL Score:
+  - Home Loan: 700
+  - Personal Loan: 720
+  - Car Loan: 680
+  - Business Loan: 700
+2.3 Minimum Income:
+  - Salaried: ₹25,000/month net take-home
+  - Self-employed: ₹3L annual net profit (ITR-based)
+2.4 Employment stability: Minimum 2 years with current employer (salaried)",1.49,True,True,0.861789345741272
+QA007,How long will my home loan take to get approved?,Loan,Low,"Home loan processing takes 15-21 working days after complete document submission. This includes legal verification of property documents, technical appraisal, and credit assessment. Pre-approved customers may receive faster processing.","Share document checklist, set timeline expectation",Loan Processing Policy §4.3,Loan,0.9888,Neutral,Low,Low,"The sample policy indicates that a home loan typically takes 15–21 working days to be approved, subject to legal and technical verification.",Review the applicable loan processing requirements | Contact official loan support to verify the application status,supported,loan_processing_policy.txt,loan_processing_policy.txt,"loan_processing_policy.txt
+4. PROCESSING TIMELINE
+4.1 Personal Loan (pre-approved): Same day disbursement
+4.2 Personal Loan (standard): 3-5 working days
+4.3 Home Loan: 15-21 working days (subject to legal/technical verification)
+4.4 Car Loan: 2-3 working days after delivery challan
+4.5 Business Loan: 7-10 working days",1.44,True,True,0.8695534467697144
+QA008,Can I foreclose my floating rate home loan without charges?,Loan,Low,"Yes. As per RBI guidelines, there are no foreclosure charges on floating rate home loans. You only need to pay the outstanding principal plus accrued interest up to the foreclosure date. A no-dues certificate will be issued within 7 working days.","Calculate outstanding amount, process foreclosure request",Loan Processing Policy §7.1,Loan,0.7902,Neutral,Low,Low,"Yes, a floating‑rate home loan can be foreclosed without incurring any charges, as stated in the loan processing policy.",Review the applicable loan processing requirements | Contact official loan support to verify the application status,supported,loan_processing_policy.txt,loan_processing_policy.txt,"loan_processing_policy.txt
+7. FORECLOSURE & PART-PREPAYMENT
+7.1 Floating rate loans: No foreclosure charges (as per RBI directive).
+7.2 Fixed rate personal loans: 2% of outstanding principal.
+7.3 Part-prepayment: Minimum ₹10,000; maximum 3 times per year.
+7.4 No-dues certificate: Issued within 7 working days of final payment.",1.37,True,True,0.7125827670097351
+QA009,My loan application was rejected. What can I do?,Loan,Low,"A rejection letter with specific reasons will be issued within 3 working days. Common reasons include low credit score, insufficient income, or document deficiency. Based on the reason, we can guide you on adding a co-applicant, improving your credit profile, or reapplying for a lower amount.","Share rejection reasons, provide improvement guidance",Loan Processing Policy §6,Loan,0.9836,Negative,Low,Low,"The exact reason for the rejection cannot be confirmed here. According to the loan processing guidelines, common reasons include a low credit score, insufficient income, missing documents, or a negative credit history. Depending on the cause, the following actions may help:
+- If the credit score is low, clear any outstanding dues, avoid opening new credit lines, and wait about six months before reapplying.
+- If income is insufficient, consider adding a co‑applicant or applying for a lower loan amount.
+- If documents were missing, submit the required documents (the bank will provide a specific list) and reapply within 30 days.
+- If there is a negative credit history, seek credit counselling and wait roughly twelve months before reapplying.
+The rejection notice should have been sent within three working days of the decision. For a precise explanation, review the rejection letter or consult the bank’s official support.",Review the applicable loan processing requirements | Contact official loan support to verify the application status,supported,loan_processing_policy.txt,loan_processing_policy.txt,"loan_processing_policy.txt
+6. REJECTION REASONS & CUSTOMER COMMUNICATION
+6.1 Low credit score: Advise customer to clear dues, avoid new credit, wait 6 months.
+6.2 Insufficient income: Advise add co-applicant or opt for lower loan amount.
+6.3 Document deficiency: Provide specific document list; customer can reapply within 30 days.
+6.4 Negative credit history: Advise seek credit counselling; wait 12 months.
+6.5 All rejection letters must be issued within 3 working days of decision.
+
+loan_processing_policy.txt
+2. ELIGIBILITY CRITERIA
+2.1 Minimum age: 21 years; Maximum age at loan maturity: 65 years (salaried), 70 years (self-employed)
+2.2 Minimum CIBIL Score:
+  - Home Loan: 700
+  - Personal Loan: 720
+  - Car Loan: 680
+  - Business Loan: 700
+2.3 Minimum Income:
+  - Salaried: ₹25,000/month net take-home
+  - Self-employed: ₹3L annual net profit (ITR-based)
+2.4 Employment stability: Minimum 2 years with current employer (salaried)",1.87,True,True,0.7906631827354431
+QA010,I lost my job. Can I pause my loan EMIs?,Loan,High,"Yes, we have EMI moratorium options. We can evaluate a restructuring request under RBI guidelines. Please visit your nearest branch with employment separation letter. An EMI holiday of up to 3 months may be granted with interest capitalized during the period.","Initiate restructuring request, connect to relationship manager",Loan Processing Policy — Restructuring clause,Loan,0.8154,Negative,Low,Low,I do not have sufficient applicable information to answer your question accurately. Please provide further non-sensitive details or contact your bank through its official support channels.,Request further non-sensitive details about the issue | Recommend contacting official banking support,unsupported,01_support_tickets.csv,,,0.92,True,False,0.37753212451934814
+QA011,Why is my account restricted? I submitted KYC documents last week.,KYC,Medium,"Documents may be pending verification (typically 48 hours). If submitted online, please also confirm via the branch. If restrictions persist beyond 48 hours, please call our helpline with your complaint reference number for priority processing.","Check document status, escalate if pending > 48 hours",KYC Policy §6.1,KYC,0.9576,Negative,Low,Low,I do not have sufficient applicable information to answer your question accurately. Please provide further non-sensitive details or contact your bank through its official support channels.,Request further non-sensitive details about the issue | Recommend contacting official banking support,unsupported,01_support_tickets.csv,,,0.7,True,False,0.30596238374710083
+QA012,My Aadhaar name and bank name don't match. How do I fix this?,KYC,Medium,"A name mismatch requires physical branch visit. Please bring a gazette notification or court affidavit for name correction. Alternatively, submit a written request with supporting documents. The update will be processed within 5 working days.","Guide to branch, request gazette notification or affidavit",KYC Policy §2.1,KYC,0.8498,Negative,Low,Low,The customer can visit any branch to update KYC information.,Review the applicable KYC document requirements | Contact official banking support to clarify the verification issue,supported,"01_support_tickets.csv, kyc_policy.txt",kyc_policy.txt,"kyc_policy.txt
+7.1 Right to be informed of KYC requirements at account opening.
+7.2 Right to update KYC information at any branch.
+7.4 Right to receive a copy of submitted documents.",2.2,True,False,0.2835611402988434
+QA013,What documents do I need for KYC?,KYC,Low,"For individuals: Aadhaar card (mandatory), PAN card (for transactions above ₹50,000), and a recent photograph. For enhanced accounts, additional address proof may be required. NRI customers need a valid passport and overseas address proof.",Share document checklist based on account type,KYC Policy §2.1,KYC,0.9476,Neutral,Low,Low,"For a KYC update, the required documents differ for individuals and for companies. 
+
+**Individuals** – Officially Valid Documents (OVDs) include:
+- Aadhaar (mandatory for resident Indians)
+- Passport
+- Driving Licence
+- Voter's Identity Card
+- NREGA Job Card
+- PAN Card (required for financial transactions above ₹50,000)
+
+**Companies/Firms** – Documents required are:
+- Certificate of Incorporation
+- Memorandum and Articles of Association
+- Board Resolution
+- PAN of the entity and of all directors/partners
+- Proof of registered office address
+
+If the account type is unclear, please clarify whether it is an individual or a corporate account so the correct set of documents can be confirmed.",Review the applicable KYC document requirements | Contact official banking support to clarify the verification issue,supported,kyc_policy.txt,kyc_policy.txt,"kyc_policy.txt
+2. CUSTOMER IDENTIFICATION REQUIREMENTS
+2.1 Officially Valid Documents (OVDs) for Individuals:
+  - Aadhaar (mandatory for resident Indians)
+  - Passport
+  - Driving Licence
+  - Voter's Identity Card
+  - NREGA Job Card
+  - PAN Card (for financial transactions > ₹50,000)
+
+2.2 Documents for Non-Individuals (Companies/Firms):
+  - Certificate of Incorporation
+  - Memorandum and Articles of Association
+  - Board Resolution
+  - PAN of entity and all directors/partners
+  - Proof of registered office address",1.7,True,True,0.6018513441085815
+QA014,How often do I need to update my KYC?,KYC,Low,"KYC refresh frequency depends on your risk category: High-risk customers every 2 years, Medium-risk every 8 years, Low-risk every 10 years. NRI accounts require annual review. You will receive an advance notification before your KYC expires.","Share KYC review schedule, send reminder",KYC Policy §4,KYC,0.9611,Neutral,Low,Low,"The policy indicates that KYC updates are required at different intervals depending on the risk category of the account:
+- High‑risk customers: every 2 years
+- Medium‑risk customers: every 8 years
+- Low‑risk customers: every 10 years
+- NRI accounts: annual review
+- Dormant accounts: full KYC upon reactivation
+The exact interval for your account depends on its risk classification, which is determined by the bank’s internal assessment.",Review the applicable KYC document requirements | Contact official banking support to clarify the verification issue,supported,kyc_policy.txt,kyc_policy.txt,"kyc_policy.txt
+4. PERIODIC KYC REVIEW
+4.1 High Risk customers: Every 2 years
+4.2 Medium Risk customers: Every 8 years
+4.3 Low Risk customers: Every 10 years
+4.4 NRI accounts: Annual review mandatory
+4.5 Dormant accounts: Full KYC on reactivation",1.41,True,True,0.8302111029624939
+QA015,I'm locked out of my net banking. How do I regain access?,Account Access,Low,"Net banking access is temporarily suspended after 3 failed login attempts. You can reset access by: (1) Generating new IPIN at ATM, (2) Calling our IVR helpline, or (3) Visiting nearest branch with ID proof. Access is restored immediately upon successful PIN reset.",Guide through IPIN reset steps,Account Access Policy,Account Access,0.9256,Negative,Low,Low,I do not have sufficient applicable information to answer your question accurately. Please provide further non-sensitive details or contact your bank through its official support channels.,Request further non-sensitive details about the issue | Recommend contacting official banking support,unsupported,01_support_tickets.csv,,,0.92,True,True,0.3735496401786804
+QA016,My salary hasn't been credited even though it's the 5th,Account Access,Low,"Salary delays may be due to employer's payroll batch timing or bank holidays. Please check with your HR/payroll team first. If the employer has processed payment but amount not credited by EOD, raise a complaint and we will trace the NEFT/RTGS transaction.","Advise HR check first, trace NEFT if needed",Standard account operations,Account Access,0.5763,Negative,Low,Low,I do not have sufficient applicable information to answer your question accurately. Please provide further non-sensitive details or contact your bank through its official support channels.,Request further non-sensitive details about the issue | Recommend contacting official banking support,unsupported,01_support_tickets.csv,,,1.16,True,True,0.24849624931812286
+QA017,I got a call from someone claiming to be from the bank asking for my CVV,Fraud/Unauthorized,High,"This is a vishing (voice phishing) attempt. Our bank NEVER asks for CVV, OTP, or PIN over phone or email. Do not share any information. Report this number to our fraud helpline immediately. Your account will be monitored for unusual activity.","Alert fraud monitoring, log caller number, advise customer",Fraud Handling Policy §8.4,Fraud/Unauthorized,0.6323,Neutral,High,High,"Contact your bank immediately through its official channels. Do not share any further OTPs, PINs, CVVs or passwords.
+
+I do not have sufficient applicable policy information to provide further reliable guidance.","Contact the bank immediately through official support channels | Report the suspected security incident for review | Ask the bank whether protective account or card measures are necessary | Do not share OTP, PIN, CVV or passwords",unsupported,fraud_handling_policy.txt,,,1.14,True,True,0.679446816444397
+QA018,Can I open a joint account with my spouse?,Account Access,Low,"Yes. Both account holders must visit the branch with PAN, Aadhaar, and passport-size photographs. You can choose the operational mode: Either or Survivor (most common), Former or Survivor, or Jointly. The process takes 1-2 working days.",Guide to branch with checklist,Account Opening Policy,Account Access,0.3364,Neutral,Low,Low,I do not have sufficient applicable information to answer your question accurately. Please provide further non-sensitive details or contact your bank through its official support channels.,Request further non-sensitive details about the issue | Recommend contacting official banking support,unsupported,01_support_tickets.csv,,,0.75,True,True,0.290018230676651
+QA019,What is the maximum education loan I can get for studying abroad?,Loan,Low,Education loans for overseas studies are available up to ₹40 lakh. A moratorium applies during the study period plus 6 months after course completion. Interest rates range from 8.5% to 12% p.a. Eligible courses include those at recognized universities abroad with admission proof.,"Share application checklist, connect to education loan specialist",Loan Processing Policy §1.4,Loan,0.9072,Neutral,Low,Low,"The maximum education loan available for studying abroad is ₹40 lakh, according to the loan product guidelines.",Review the applicable loan processing requirements | Contact official loan support to verify the application status,supported,loan_processing_policy.txt,loan_processing_policy.txt,"loan_processing_policy.txt
+1. LOAN PRODUCT CATEGORIES
+1.1 Home Loan: Up to ₹5 crore, tenure up to 30 years, LTV max 80%
+1.2 Personal Loan: Up to ₹30L, tenure up to 5 years, unsecured
+1.3 Car Loan: Up to ₹50L, tenure up to 7 years, vehicle as collateral
+1.4 Education Loan: Up to ₹20L (domestic), ₹40L (abroad), moratorium during study
+1.5 Business Loan: Up to ₹2 crore, secured/unsecured, tenure up to 7 years",1.45,True,True,0.7885760068893433
+QA020,My video KYC keeps failing. What should I do?,KYC,Low,"V-CIP failures are often due to poor lighting, internet connectivity, or document quality. Try: (1) Use a well-lit area, (2) Ensure stable 4G/WiFi connection, (3) Keep Aadhaar clearly visible. If issues persist, a fresh V-CIP link will be sent, or visit branch for physical KYC.","Re-send V-CIP link, suggest branch as fallback",KYC Policy §5,KYC,0.9069,Negative,Low,Low,"The video KYC process requires the customer to be physically present for a live video interaction, with a mandatory liveliness check and a facial match against the official photograph. The agent must also verify the document details live on screen. If the process keeps failing, it may be due to one of these factors. The exact reason cannot be confirmed without further details. It is advisable to ensure a stable internet connection, a clear face view, and that the document is fully visible during the live session. If problems persist, consider re‑initiating the video KYC following the above guidelines.",Review the applicable KYC document requirements | Contact official banking support to clarify the verification issue,partial,"01_support_tickets.csv, kyc_policy.txt",kyc_policy.txt,"kyc_policy.txt
+5.1 Customer must be physically present for live video interaction.
+5.2 Liveliness check mandatory — static image not accepted.
+5.3 Facial match with OVD photograph to be conducted.
+5.4 Agent must verify document details live on screen.",1.44,True,True,0.4048904776573181

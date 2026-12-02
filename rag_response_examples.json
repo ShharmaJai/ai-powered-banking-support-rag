@@ -1,0 +1,166 @@
+[
+    {
+        "customer_query": "I see a transaction that I did not make.",
+        "expected_intent": "Fraud/Unauthorized",
+        "predicted_intent": "Fraud/Unauthorized",
+        "intent_correct": true,
+        "intent_confidence": 0.7437,
+        "intent_uncertain": false,
+        "generated_response": "I’m sorry to hear that you’ve noticed an unauthorized transaction. I can’t verify the details of your account or the transaction, but I can share the steps you should take based on our policy:\n\n1. **Report the transaction as soon as possible** – you must notify us within 72 hours of seeing the transaction. You can do this by calling the toll‑free helpline, using the “Report Fraud” option in the mobile app, visiting a branch, or sending a written complaint to the nodal officer.\n2. **Zero liability protection** – if you report within 3 working days, you are not liable for the amount of the unauthorized transaction.\n3. **If you report after 3 days** – liability is limited to ₹10,000 for reports made between 4–7 days, and beyond 7 days liability is determined after investigation.\n4. **What to expect after reporting**:\n   * We will acknowledge your complaint within 1 working hour and give you a unique reference number.\n   * If you request a block, the account or card will be blocked within 30 minutes.\n   * For card‑not‑present (CNP) fraud, provisional credit will be issued within 10 working days.\n   * The investigation will take 30–45 working days, and you will receive a final resolution (refund or rejection notice) within that period.\n   * We will update you every 7 days on the progress of the investigation.\n\nPlease use one of the above channels to report the transaction. If you need further assistance, you can also visit your nearest branch or contact the helpline. If you have any additional details that could help the investigation, feel free to share them when you report.\n\nThank you for bringing this to our attention. We are committed to resolving the matter promptly.",
+        "evidence_status": "supported",
+        "candidate_count": 12,
+        "selected_document_count": 7,
+        "retrieved_sources": [
+            "fraud_handling_policy.txt"
+        ],
+        "supporting_sources": [
+            "fraud_handling_policy.txt"
+        ],
+        "supporting_evidence_ids": [
+            "E4",
+            "E5",
+            "E7",
+            "E11"
+        ],
+        "supporting_documents": [
+            {
+                "text": "2. DEFINITIONS\n2.1 Unauthorized Transaction: Any debit from a customer account not initiated or authorized by the account holder.\n2.2 Card-Present Fraud: Fraudulent transaction using physical card at POS or ATM.\n2.3 Card-Not-Present (CNP) Fraud: Online or MOTO transactions without physical card.\n2.4 Account Takeover: Unauthorized access to customer banking credentials.",
+                "source": "fraud_handling_policy.txt",
+                "document_type": "policy",
+                "category": "Fraud/Unauthorized",
+                "policy_title": "FRAUD HANDLING POLICY — RETAIL BANKING",
+                "section": "2. DEFINITIONS",
+                "similarity_score": 0.37242913246154785,
+                "evidence_id": "E4"
+            },
+            {
+                "text": "3. CUSTOMER REPORTING PROCESS\n3.1 Customers must report unauthorized transactions within 72 hours via:\n   - Toll-free helpline: 1800-XXX-XXXX (24x7)\n   - Mobile banking application → Report Fraud\n   - Nearest branch\n   - Written complaint to nodal officer\n3.2 Zero Liability applies if customer reports within 3 working days of unauthorized transaction.\n3.3 For delay of 4-7 days: Customer liability limited to ₹10,000.\n3.4 Beyond 7 days: Customer liability as per transaction amount, subject to investigation.",
+                "source": "fraud_handling_policy.txt",
+                "document_type": "policy",
+                "category": "Fraud/Unauthorized",
+                "policy_title": "FRAUD HANDLING POLICY — RETAIL BANKING",
+                "section": "3. CUSTOMER REPORTING PROCESS",
+                "similarity_score": 0.36219775676727295,
+                "evidence_id": "E5"
+            },
+            {
+                "text": "4. BANK RESPONSE SLA\n4.1 Acknowledgement: Within 1 working hour of complaint.\n4.2 Card/Account Block: Immediately on customer request, within 30 minutes.\n4.3 Provisional Credit: Within 10 working days for CNP fraud.\n4.4 Investigation completion: 30-45 working days.\n4.5 Final Resolution: Refund or rejection notice within 45 working days.",
+                "source": "fraud_handling_policy.txt",
+                "document_type": "policy",
+                "category": "Fraud/Unauthorized",
+                "policy_title": "FRAUD HANDLING POLICY — RETAIL BANKING",
+                "section": "4. BANK RESPONSE SLA",
+                "evidence_id": "E7"
+            },
+            {
+                "text": "8. CUSTOMER COMMUNICATION STANDARDS\n8.1 Acknowledge within 1 working hour.\n8.2 Provide unique complaint reference number.\n8.3 Update customer every 7 days on investigation progress.\n8.4 Never ask customer to share OTP, PIN, or CVV over phone or email.\n8.5 Use empathetic language; customer is a victim.",
+                "source": "fraud_handling_policy.txt",
+                "document_type": "policy",
+                "category": "Fraud/Unauthorized",
+                "policy_title": "FRAUD HANDLING POLICY — RETAIL BANKING",
+                "section": "8. CUSTOMER COMMUNICATION STANDARDS",
+                "evidence_id": "E11"
+            }
+        ],
+        "latency_seconds": 3.5
+    },
+    {
+        "customer_query": "Why is my loan application still pending?",
+        "expected_intent": "Loan",
+        "predicted_intent": "Loan",
+        "intent_correct": true,
+        "intent_confidence": 0.9589,
+        "intent_uncertain": false,
+        "generated_response": "I’m sorry you’re still waiting on your loan application. I can’t verify the current status of your application, but I can share some common reasons why a loan might remain pending:\n\n• If your credit score is low, the bank may advise you to clear any outstanding dues, avoid opening new credit lines, and wait about six months before re‑applying.\n• If your income is deemed insufficient, you might be asked to add a co‑applicant or reduce the loan amount.\n• If any required documents are missing, the bank will provide a list of the missing items and you can resubmit them within 30 days.\n• If you have a negative credit history, the bank may recommend credit counselling and a waiting period of up to 12 months.\n\nIn addition, the processing time varies by loan type:\n• Personal Loan (standard) – 3‑5 working days\n• Home Loan – 15‑21 working days (subject to legal/technical verification)\n• Car Loan – 2‑3 working days after delivery challan\n• Business Loan – 7‑10 working days\n\nIf your application is still pending beyond these timelines, or if you’re unsure which category applies to you, please let me know the type of loan you applied for and any details you have about the application. That will help me give you more specific guidance.\n\nIf you suspect any issue that might be a fraud or security concern, please contact the bank’s official support channels immediately.\n",
+        "evidence_status": "partial",
+        "candidate_count": 10,
+        "selected_document_count": 2,
+        "retrieved_sources": [
+            "loan_processing_policy.txt"
+        ],
+        "supporting_sources": [
+            "loan_processing_policy.txt"
+        ],
+        "supporting_evidence_ids": [
+            "E3",
+            "E4"
+        ],
+        "supporting_documents": [
+            {
+                "text": "6. REJECTION REASONS & CUSTOMER COMMUNICATION\n6.1 Low credit score: Advise customer to clear dues, avoid new credit, wait 6 months.\n6.2 Insufficient income: Advise add co-applicant or opt for lower loan amount.\n6.3 Document deficiency: Provide specific document list; customer can reapply within 30 days.\n6.4 Negative credit history: Advise seek credit counselling; wait 12 months.\n6.5 All rejection letters must be issued within 3 working days of decision.",
+                "source": "loan_processing_policy.txt",
+                "document_type": "policy",
+                "category": "Loan",
+                "policy_title": "RETAIL LOAN PROCESSING POLICY",
+                "section": "6. REJECTION REASONS & CUSTOMER COMMUNICATION",
+                "similarity_score": 0.42989715933799744,
+                "evidence_id": "E3"
+            },
+            {
+                "text": "4. PROCESSING TIMELINE\n4.1 Personal Loan (pre-approved): Same day disbursement\n4.2 Personal Loan (standard): 3-5 working days\n4.3 Home Loan: 15-21 working days (subject to legal/technical verification)\n4.4 Car Loan: 2-3 working days after delivery challan\n4.5 Business Loan: 7-10 working days",
+                "source": "loan_processing_policy.txt",
+                "document_type": "policy",
+                "category": "Loan",
+                "policy_title": "RETAIL LOAN PROCESSING POLICY",
+                "section": "4. PROCESSING TIMELINE",
+                "similarity_score": 0.4155433177947998,
+                "evidence_id": "E4"
+            }
+        ],
+        "latency_seconds": 2.54
+    },
+    {
+        "customer_query": "My KYC verification keeps failing. What should I do?",
+        "expected_intent": "KYC",
+        "predicted_intent": "KYC",
+        "intent_correct": true,
+        "intent_confidence": 0.9897,
+        "intent_uncertain": false,
+        "generated_response": "I’m sorry to hear that your KYC verification is not going through. I can’t check the status of your application, but the policy states that the verification will only succeed if you submit officially valid documents (OVDs). For individuals, the required OVDs include Aadhaar (mandatory for resident Indians), Passport, Driving Licence, Voter’s Identity Card, NREGA Job Card, and PAN Card for transactions over ₹50,000. If you’re a company or firm, you’ll need a Certificate of Incorporation, Memorandum and Articles of Association, Board Resolution, PAN of the entity and all directors/partners, and proof of registered office address.\n\nPossible reasons for failure include:\n• Submitted documents are not on the official list or are not in the required format.\n• Documents are expired, damaged, or not scanned clearly.\n• Missing one or more required documents.\n\nPlease double‑check that you have uploaded all the documents listed above, that they are current and legible, and that you have included every required item for your type of account. If you’re still having trouble, you may want to contact our support team through the official channels for further assistance.",
+        "evidence_status": "supported",
+        "candidate_count": 10,
+        "selected_document_count": 3,
+        "retrieved_sources": [
+            "01_support_tickets.csv",
+            "kyc_policy.txt"
+        ],
+        "supporting_sources": [
+            "kyc_policy.txt"
+        ],
+        "supporting_evidence_ids": [
+            "E7"
+        ],
+        "supporting_documents": [
+            {
+                "text": "2. CUSTOMER IDENTIFICATION REQUIREMENTS\n2.1 Officially Valid Documents (OVDs) for Individuals:\n  - Aadhaar (mandatory for resident Indians)\n  - Passport\n  - Driving Licence\n  - Voter's Identity Card\n  - NREGA Job Card\n  - PAN Card (for financial transactions > ₹50,000)\n\n2.2 Documents for Non-Individuals (Companies/Firms):\n  - Certificate of Incorporation\n  - Memorandum and Articles of Association\n  - Board Resolution\n  - PAN of entity and all directors/partners\n  - Proof of registered office address",
+                "source": "kyc_policy.txt",
+                "document_type": "policy",
+                "category": "KYC",
+                "policy_title": "KYC & AML POLICY — CUSTOMER DUE DILIGENCE",
+                "section": "2. CUSTOMER IDENTIFICATION REQUIREMENTS",
+                "evidence_id": "E7"
+            }
+        ],
+        "latency_seconds": 9.23
+    },
+    {
+        "customer_query": "I cannot log in to my mobile banking account.",
+        "expected_intent": "Account Access",
+        "predicted_intent": "Account Access",
+        "intent_correct": true,
+        "intent_confidence": 0.8562,
+        "intent_uncertain": false,
+        "generated_response": "I do not have sufficient applicable information to answer your question accurately. Please provide further non-sensitive details or contact your bank through its official support channels.",
+        "evidence_status": "unsupported",
+        "candidate_count": 12,
+        "selected_document_count": 2,
+        "retrieved_sources": [
+            "01_support_tickets.csv",
+            "fraud_handling_policy.txt"
+        ],
+        "supporting_sources": [],
+        "supporting_evidence_ids": [],
+        "supporting_documents": [],
+        "latency_seconds": 11.67
+    }
+]
