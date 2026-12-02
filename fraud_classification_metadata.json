@@ -1,0 +1,22 @@
+{
+    "model_type": "RandomForestClassifier",
+    "features": [
+        "amount_inr",
+        "hour_of_day",
+        "day_of_week"
+    ],
+    "classification_threshold": 0.5,
+    "positive_class": 1,
+    "training_samples": 1600,
+    "testing_samples": 400,
+    "dataset_type": "Synthetic",
+    "metrics": {
+        "accuracy": 0.965,
+        "balanced_accuracy": 0.8659224373510088,
+        "roc_auc": 0.9359846502703646,
+        "average_precision": 0.8593347634297243,
+        "fraud_precision": 0.972972972972973,
+        "fraud_recall": 0.7346938775510204,
+        "f2_score": 0.7725321888412017
+    }
+}
