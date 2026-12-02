@@ -2,242 +2,127 @@
 
 ## Project Overview
 
-This project is an AI-powered banking support system that understands customer queries, retrieves relevant banking information, generates grounded responses, identifies risk levels, and suggests suitable actions.
+An AI-assisted banking support system that understands customer queries, retrieves relevant banking policies, generates evidence-based responses, identifies potential financial risk and recommends appropriate actions to human support agents.
 
-The system handles common banking-support categories such as:
+The project combines Machine Learning, Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), FAISS, Groq and Streamlit in a single application.
 
-- Fraud / Unauthorized Transactions
-- Loan Queries
-- KYC Issues
-- Account Access Problems
-
-It combines Machine Learning, NLP, Retrieval-Augmented Generation (RAG), FAISS vector search, Groq LLM inference, and Streamlit.
-
----
+This is an academic demonstration using sample banking policies and synthetic data, not a live banking service.
 
 ## Business Problem
 
-Banks receive a large number of customer queries every day. Manual responses can be slow, inconsistent, and difficult to manage, especially for urgent fraud-related issues.
-
-This project provides a unified system that can:
-
-- Understand customer queries
-- Detect customer intent and sentiment
-- Retrieve relevant banking policies and similar past tickets
-- Generate context-aware responses
-- Classify fraud risk
-- Suggest the next action
-- Assist human support agents
-
----
+Banking support teams handle large volumes of repetitive customer queries. Manual responses can be slow and inconsistent, while potential fraud incidents require immediate attention. This project assists agents by retrieving relevant information, suggesting responses and prioritizing potentially risky cases.
 
 ## Main Features
 
-### 1. Intent Classification
-
-The system classifies customer queries into:
-
-- Fraud / Unauthorized
-- Loan
-- KYC
-- Account Access
-
-A TF-IDF vectorizer and Logistic Regression model are used for intent classification.
-
-### 2. Sentiment, Urgency, and Frustration Detection
-
-The system detects:
-
-- Positive, Negative, or Neutral sentiment
-- High or Normal urgency
-- Whether frustration is detected
-
-VADER sentiment analysis and banking-specific keyword rules are used.
-
-### 3. RAG-Based Information Retrieval
-
-The system retrieves relevant information from:
-
-- Banking policy documents
-- Previous customer-support tickets
-- Past resolution examples
-
-Documents are converted into embeddings using `all-MiniLM-L6-v2` and stored in a FAISS vector index.
-
-### 4. Grounded Response Generation
-
-The retrieved information is passed to the Groq-hosted `openai/gpt-oss-20b` model.
-
-The prompt is designed to:
-
-- Use only retrieved information
-- Avoid unsupported banking advice
-- Avoid exposing previous customer details
-- Avoid inventing policies or timelines
-- Escalate to a human agent when information is insufficient
-
-### 5. Fraud Classification
-
-A Random Forest classification pipeline predicts whether a transaction is:
-
-- Legitimate
-- Fraudulent
-
-The model also returns a fraud probability and transaction risk level.
-
-### 6. Risk and Action Layer
-
-The system assigns a final risk level:
-
-- Low
-- Medium
-- High
-
-It also suggests actions such as:
-
-- Report the transaction immediately
-- Block the affected card or account
-- Escalate the case to the fraud team
-- Update KYC information
-- Reset the password or IPIN
-- Contact a loan-support agent
-
-### 7. Streamlit Interface
-
-The Streamlit application displays:
-
-- Customer query input
-- Predicted intent
-- Sentiment
-- Urgency
-- Final risk level
-- Generated response
-- Suggested actions
-- Retrieved sources
-
----
+- Intent classification: Fraud/Unauthorized, Loan, KYC and Account Access.
+- Sentiment analysis and rule-based urgency and frustration detection.
+- FAISS-based semantic retrieval of policy passages and similar past tickets.
+- Evidence selection and policy-grounded response generation using Groq.
+- Optional transaction fraud prediction using Random Forest.
+- Combined financial risk assessment, support priority and suggested actions.
+- Streamlit dashboard with supporting evidence, confidence scores and processing time.
+- Safe fallback responses, bounded rate-limit retries and a one-time JSON Object Mode fallback for schema-validation errors.
 
 ## System Architecture
 
 ```text
 Customer Query
-      |
-      v
-Intent + Sentiment + Urgency Analysis
-      |
-      v
-FAISS Retriever
-      |
-      v
-Relevant Policies + Past Tickets
-      |
-      v
-Groq LLM Response Generation
-      |
-      v
-Risk Classification + Suggested Actions
-      |
-      v
-Streamlit Output
+    |
+    +--> MiniLM Embeddings --> Logistic Regression (Intent)
+    +--> RoBERTa + Rules (Sentiment, Urgency, Frustration)
+    +--> FAISS Retrieval
+              |
+              v
+         Policy Expansion and Filtering
+              |
+              v
+         LLM Evidence Selection
+              |
+              v
+         LLM Response Generation and Validation
+              |
+              v
+         Query Risk and Suggested Actions
+              |
+              +-----------------------------+
+                                            |
+Optional Transaction Details                |
+    |                                       |
+    v                                       |
+Preprocessing --> Random Forest --> Transaction Risk
+                                            |
+                                            v
+                              Combined Risk and Support Priority
+                                            |
+                                            v
+                                    Streamlit Dashboard
 ```
 
-For transaction analysis:
-
-```text
-Transaction Details
-      |
-      v
-Preprocessing Pipeline
-      |
-      v
-Random Forest Fraud Model
-      |
-      v
-Fraud Prediction + Probability + Risk
-```
-
----
+The application calls the reusable pipeline in `src/banking_pipeline.py`.
 
 ## Dataset
 
-The project uses course-provided banking data.
+| Data source | Description |
+|---|---|
+| `01_support_tickets.csv` | 200 customer support tickets across four intent categories |
+| `02_transactions.csv` | 2,000 synthetic transactions: 1,756 legitimate and 244 fraud |
+| Banking policy text files | Fraud handling, KYC, loan processing, refunds and disputes |
+| `04_qa_pairs.json` | 20 questions with reference answers, policy references, risk labels and suggested actions |
 
-### Customer Support Tickets
+The FAISS knowledge base contains 112 documents with 384-dimensional embeddings. Evaluation Q&A pairs are excluded from the indexed knowledge base.
 
-Contains:
+## Methodology
 
-- Customer query
-- Category
-- Sub-category
-- Sentiment
-- Risk level
-- Resolution
-- Escalation status
+### 1. Intent and Sentiment Analysis
 
-### Transaction Dataset
+Customer queries are converted into normalized embeddings using `all-MiniLM-L6-v2`. A Logistic Regression classifier predicts the intent and returns a confidence score. Scores below 0.70 are treated as uncertain.
 
-Contains:
+Sentiment is classified using `cardiffnlp/twitter-roberta-base-sentiment-latest`. Keyword and regex rules identify urgency, frustration and potential security incidents.
 
-- Transaction amount
-- Merchant information
-- Transaction type
-- City
-- Time information
-- International-transaction flag
-- Velocity flag
-- Geographic anomaly flag
-- High-amount flag
-- Fraud label
+### 2. Retrieval-Augmented Generation
 
-### Banking Policy Documents
+- Retrieve up to five relevant policy passages and past tickets using FAISS semantic similarity.
+- Expand relevant policy sources and filter inapplicable or unsafe passages.
+- Use `openai/gpt-oss-20b` through Groq to select applicable evidence.
+- Generate a response using selected policy evidence, with structured JSON output.
+- Validate response fields, evidence IDs and response format; remove placeholder phone numbers from generated guidance and return a safe fallback when evidence is insufficient or an API error occurs.
+- Retry short rate-limit failures once. If the strict JSON schema request fails with `json_validate_failed`, try JSON Object Mode once and validate the result locally. The fallback does not enforce the full schema on the API server.
 
-Includes policies related to:
+Historical tickets provide retrieval context but are not treated as confirmed facts about the current customer. Final generated guidance uses applicable policy evidence. Evidence status is reported as `supported`, `partial`, `unsupported` or `error`; it is not an independent guarantee of correctness.
 
-- Fraud handling
-- KYC
-- Loan processing
-- Refunds and disputes
+### 3. Transaction Fraud Classification
 
-### Q&A Evaluation Dataset
+A Random Forest classifier with 200 trees and balanced class weights uses three input features:
 
-Contains:
+- `amount_inr`: transaction amount
+- `hour_of_day`: hour (0–23)
+- `day_of_week`: day of the transaction
 
-- Question
-- Reference answer
-- Category
-- Policy reference
-- Risk level
-- Suggested action
+Day of week is one-hot encoded. Identifiers, outcome-revealing fields and strongly predictive synthetic indicators are excluded from the revised model to reduce shortcut learning.
 
----
+The model uses a classification threshold of 0.50. Its score is not a calibrated probability of real-world fraud.
+
+### 4. Risk Assessment and Action Layer
+
+Financial security signals determine query risk. A confident fraud intent without an explicit security signal is treated as Medium risk. Optional transaction analysis provides a separate risk assessment.
+
+The final risk is the higher of query risk and transaction risk. High-risk cases receive High support priority and human-review recommendations. Urgency, frustration and response-generation errors also influence support priority.
+
+The system recommends actions but cannot block accounts, investigate transactions, issue refunds or execute banking operations.
 
 ## Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- NLTK VADER
-- Sentence Transformers
-- FAISS
-- Groq API
-- Streamlit
-- Joblib
-- Python Dotenv
-
----
+Python, Pandas, NumPy, Scikit-learn, Sentence Transformers, Transformers, PyTorch, FAISS, Groq API, Streamlit, Joblib, Python Dotenv and Jupyter notebooks (ipykernel).
 
 ## Project Structure
 
 ```text
 AI-Powered Banking Support/
-|
 |-- app.py
 |-- requirements.txt
 |-- README.md
-|-- .env
 |-- .gitignore
-|
+|-- .env                         # Local only; never commit
 |-- data/
 |   |-- raw/
 |       |-- Banking_Data/
@@ -248,20 +133,16 @@ AI-Powered Banking Support/
 |           |-- kyc_policy.txt
 |           |-- loan_processing_policy.txt
 |           |-- refund_dispute_policy.txt
-|
 |-- models/
-|   |-- intent_model.pkl
-|   |-- tfidf_vectorizer.pkl
+|   |-- intent_embedding_model.pkl
 |   |-- fraud_classification_pipeline.pkl
-|
+|   |-- fraud_classification_metadata.json
 |-- vector_store/
 |   |-- banking_faiss.index
 |   |-- knowledge_documents.pkl
-|
 |-- src/
 |   |-- __init__.py
 |   |-- banking_pipeline.py
-|
 |-- notebooks/
 |   |-- 01_data_understanding.ipynb
 |   |-- 02_intent_classification.ipynb
@@ -270,233 +151,168 @@ AI-Powered Banking Support/
 |   |-- 05_risk_classification.ipynb
 |   |-- 06_action_and_integration.ipynb
 |   |-- 07_evaluation.ipynb
-|
 |-- outputs/
+    |-- fraud_model_comparison.csv
+    |-- fraud_threshold_comparison.csv
+    |-- rag_evaluation_metrics.csv
+    |-- rag_evaluation_snapshot.pkl
     |-- rag_response_examples.json
+    |-- rag_unsupported_examples.json
+    |-- banking_response_evaluation_baseline.csv
+    |-- banking_response_evaluation.csv
+    |-- banking_evaluation_summary.csv
 ```
 
----
+The tree shows the main project files and evaluation outputs. Other experimental outputs may also be present.
 
-## Installation
+## Installation and Usage
 
-### 1. Clone or download the project
+Open a terminal in the project root. Activate the Python environment used for training, or create a compatible environment.
+
+Install dependencies:
 
 ```bash
-git clone <your-repository-url>
-cd "AI-Powered Banking Support"
+python -m pip install -r requirements.txt
 ```
 
-### 2. Create or activate a Python environment
-
-Example with Conda:
-
-```bash
-conda create -n banking_ai python
-conda activate banking_ai
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Create the `.env` file
-
-Create a file named `.env` in the main project folder:
+Create a local `.env` file in the project root:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Do not upload the `.env` file to GitHub.
+Ensure the saved model files and FAISS artifacts listed above are available. If they are missing, regenerate them using the corresponding notebooks (02 for intent, 03 for retrieval, 05 for fraud) before starting the application. The pretrained embedding and sentiment models may require internet access on first use. Live RAG responses require an internet connection and available Groq quota.
 
-Recommended `.gitignore` entries:
-
-```text
-.env
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-```
-
----
-
-## Running the Streamlit Application
-
-Open a terminal in the main project folder and run:
+Start Streamlit:
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-The application will normally open at:
+Open `http://localhost:8501` in a browser. Press `Ctrl+C` in the terminal to stop the app.
 
-```text
-http://localhost:8501
-```
+## Streamlit Dashboard
 
-Keep the terminal running while using the application.
+Enter a customer query and select **Analyze Query**. Optionally enable transaction fraud analysis and enter the amount, hour and day.
 
-To stop Streamlit:
-
-```text
-Ctrl + C
-```
-
----
+The dashboard displays intent, confidence, sentiment, urgency, final financial risk, support priority, generated response, evidence status, suggested actions, risk reasons, selected sources, supporting evidence and processing latency. Transaction predictions and scores appear when transaction inputs are enabled.
 
 ## Example Queries
 
-### Fraud
+- Fraud: Someone used my OTP to transfer money. What should I do?
+- Loan: What is the minimum CIBIL score required for a personal loan?
+- KYC: Which documents are required to complete my KYC?
+- Account Access: I cannot log in to my net banking account.
 
-```text
-I see an unauthorized transaction that I did not make.
-```
+For a combined pipeline demonstration, use the loan question with a synthetic transaction amount of 41,478.01, hour 2 and Sunday. In the observed demo, the model returned a fraud score of 96.50%, High combined risk and High support priority while answering the loan question.
 
-### Loan
+## Evaluation Results
 
-```text
-Why is my loan application still pending?
-```
+### Intent and Sentiment
 
-### KYC
-
-```text
-My KYC verification keeps failing. What should I do?
-```
-
-### Account Access
-
-```text
-I cannot log in to my mobile banking account.
-```
-
----
-
-## Model Results
-
-### Intent Classification
-
-- Test Accuracy: 100%
-- External Q&A Intent Accuracy: 100%
+| Metric | Observed result |
+|---|---:|
+| Best cross-validation intent accuracy | 84.38% |
+| Grouped held-out intent accuracy (40 tickets) | 75.00% |
+| Fresh example intent accuracy (16 queries) | 87.50% |
+| Q&A intent accuracy (20 questions) | 100.00% |
+| RoBERTa sentiment accuracy (15 examples) | 93.33% |
 
 ### Fraud Classification
 
-- Accuracy: 100%
-- ROC-AUC Score: 1.00
-- Fraud Precision: 1.00
-- Fraud Recall: 1.00
-- Fraud F1-score: 1.00
+| Metric | Revised model (400 test transactions) |
+|---|---:|
+| Accuracy | 96.50% |
+| Balanced accuracy | 86.59% |
+| ROC-AUC | 0.9360 |
+| Average precision | 0.8593 |
+| Fraud precision | 97.30% |
+| Fraud recall | 73.47% |
+| Fraud F1-score | 0.8372 |
 
-The fraud dataset is synthetic and contains very clear fraud indicators. Therefore, the perfect fraud-classification result should not be treated as representative of real-world banking performance.
+Confusion matrix: 350 true negatives, 1 false positive, 13 false negatives and 36 true positives. The earlier 11-feature model achieved perfect scores on synthetic data; the revised model deliberately uses fewer features. The test results informed development decisions and are not an independent final validation.
 
-### RAG Evaluation
+### Retrieval Evaluation
 
-- Retrieval Relevance Score: 100%
-- Relevant Retrievals: 20/20
-- Average Response Semantic Similarity: 62.76%
-- Response Accuracy at Similarity Threshold 0.50: 75%
-- Acceptable Responses: 15/20
+| Metric | Observed result |
+|---|---:|
+| Initial policy source Hit Rate@5 (17 questions) | 100% |
+| Initial policy section Hit Rate@5 (16 questions) | 62.50% |
+| Account Access ticket category Hit Rate@5 (3 questions) | 100% |
 
-Semantic similarity is used because generated responses may express the same meaning using different wording from the reference answer.
+Source and section hit rates measure retrieval coverage, not overall precision or answer correctness. These metrics refer to initial retrieval, before the subsequent policy filtering and LLM evidence selection stages.
 
----
+### End-to-End Evaluation (Notebook 7)
 
-## Saved Models and Components
+All 20 questions have recorded final outcomes. The baseline and corrected results are preserved separately.
 
-### Intent Classification
+| Metric | Baseline | Final |
+|---|---:|---:|
+| Intent accuracy | 100% | 100% |
+| Risk agreement | 70% | 80% |
+| Mean response cosine similarity | 0.5023 | 0.5453 |
+| Reported supported responses | 55% (11/20) | 55% (11/20) |
+| Reported partial responses | 0% (0/20) | 5% (1/20) |
+| Reported unsupported responses | 45% (9/20) | 40% (8/20) |
+| At least partially supported | 55% | 60% |
+| Unresolved pipeline error rate | 0% | 0% |
+| Average processing latency (seconds) | 1.34 | 2.005 |
+| Reference high-risk cases detected | 3/6 (50%) | 5/6 (83.33%) |
 
-```text
-models/intent_model.pkl
-models/tfidf_vectorizer.pkl
-```
+Risk agreement improved by 10 percentage points. Two missed credential-related security incidents were corrected. Fraud investigation timelines and KYC review frequency became available to the response generator, and the general KYC document question received evidence from the appropriate policy rather than loan-specific requirements.
 
-### Fraud Classification
+The average latency excludes the deliberate delays between evaluation questions. The baseline latency is rounded to two decimal places. The final evaluation was resumed after daily token-limit errors; five previously completed post-correction responses were retained and the remaining 15 were completed after adding the JSON validation fallback. The zero unresolved error rate therefore does not mean that every initial API request succeeded. These results combine completed records across sessions rather than a single uninterrupted run of the final code.
 
-```text
-models/fraud_classification_pipeline.pkl
-```
+### Manual Response Quality Review
 
-### RAG Vector Store
+A qualitative review of the final saved answers against the supplied sample policies produced the following assessment:
 
-```text
-vector_store/banking_faiss.index
-vector_store/knowledge_documents.pkl
-```
+| Assessment | Questions | Share |
+|---|---:|---:|
+| Correct and adequately grounded | 9 | 45% |
+| Useful but imperfect answers | 3 | 15% |
+| Conservative fallback responses | 8 | 40% |
+| Unresolved technical failures | 0 | 0% |
 
----
+The nine adequately grounded responses are QA002, QA004, QA006, QA007, QA008, QA009, QA013, QA014 and QA019. QA001, QA012 and QA020 were useful but imperfect: an investigation commitment was not explicitly supported by the selected evidence, specific name-correction steps were unavailable, and video KYC guidance included unsupported troubleshooting advice, respectively. The eight unsupported responses retained safe fallback guidance, but did not fully answer the questions. This is a subjective review, not an independently labeled accuracy benchmark.
 
-## Important Design Decisions
+Semantic similarity measures meaning alignment with reference answers, not factual accuracy. The LLM's evidence status is also not an independent correctness measure. The same 20 questions informed development and were reused for the final comparison, so the results should not be presented as independent test performance.
 
-### Data Leakage Prevention
+### Final Risk Assessment
 
-The following transaction columns were excluded from model training:
+Rows show reference labels and columns show predicted financial security risk:
 
-- `transaction_id`
-- `account_id`
-- `timestamp`
-- `fraud_reason`
-- `fraud_label`
+| Reference / Predicted | Low | Medium | High |
+|---|---:|---:|---:|
+| Low | 11 | 0 | 0 |
+| Medium | 3 | 0 | 0 |
+| High | 1 | 0 | 5 |
 
-`fraud_reason` was removed because it directly reveals the fraud outcome.
+The remaining High-to-Low mismatch concerns loan repayment hardship. All three reference Medium-risk cases were classified as Low. The current risk layer focuses on financial security threats and does not fully cover the broader reference risk categories.
 
-### Policy Priority
+### Verification and Saved Results
 
-When official policy information is available, the response generator treats it as the authoritative source.
+All 10 targeted offline security and policy-filtering checks passed. Live Streamlit tests confirmed a supported loan answer, multi-part fraud guidance, combined transaction risk assessment and safe fallback behaviour during API failures. The bounded JSON fallback also succeeded during the resumed evaluation.
 
-Past tickets are used only as supporting examples and are not presented as confirmed facts about the current customer.
+- `outputs/banking_response_evaluation_baseline.csv`: original 20-question baseline.
+- `outputs/banking_response_evaluation.csv`: completed post-correction results with per-question metrics.
+- `outputs/banking_evaluation_summary.csv`: baseline and final metric comparison.
 
-### Hallucination Control
+## Limitations and Security
 
-The system prompt prevents the model from:
-
-- Inventing banking policies
-- Inventing timelines or guarantees
-- Claiming access to live customer records
-- Mentioning previous customer-specific details
-- Adding unsupported troubleshooting steps
-- Treating past ticket outcomes as official policy
-
----
-
-## Limitations
-
-- The datasets are small and synthetic.
-- Fraud indicators are strongly correlated with the fraud label.
-- The system does not connect to a live banking database.
-- The system cannot confirm a customer's real account or loan status.
-- Generated responses depend on the retrieved policy content.
-- Placeholder contact details such as `1800-XXX-XXXX` should be replaced with official contact information before real deployment.
-- The application is an academic prototype and should not be used for real financial decisions.
-
----
+- Small, synthetic datasets limit real-world generalization; fraud scores are not calibrated.
+- Risk rules focus on financial security threats and may miss unfamiliar wording or financial hardship. The final evaluation missed one reference High-risk case and all three reference Medium-risk cases.
+- Missing, filtered or incomplete policy evidence can lead to unsupported responses, including for account access, loan repayment hardship and some fraud and KYC questions. LLM evidence selection and grounding checks reduce but do not eliminate unsupported claims; minor issues remained in the manual review.
+- The system has no access to live banking records and cannot verify actual account or loan status.
+- Groq rate limits, structured-output validation failures, connectivity and API availability affect live responses. Bounded retries and safe fallbacks mitigate failures but do not guarantee successful generation.
+- Do not enter real customer records, account numbers, passwords, OTPs, PINs or CVVs. Queries and selected evidence may be sent to an external AI service.
+- Never commit `.env` or expose API keys. Load saved model artifacts only from trusted sources.
+- This system is not intended for real financial decisions or verified regulatory guidance.
 
 ## Future Improvements
 
-- Connect the system to a secure live banking database
-- Add customer authentication
-- Add multilingual support
-- Add transaction input controls to Streamlit
-- Add agent feedback and response-rating features
-- Improve policy chunking and reranking
-- Add conversation history
-- Add model monitoring and logging
-- Replace placeholder contact details with verified official information
-
----
-
-## Security Notes
-
-- Never commit `.env` to GitHub.
-- Never display the Groq API key inside notebooks or Streamlit.
-- Do not use real customer data without encryption and access controls.
-- Do not expose account numbers, card numbers, OTPs, or personal documents.
-
----
+Expand policy coverage and independently labeled evaluation data, improve security detection and risk calibration, add multilingual support and human feedback, and introduce secure integrations and monitoring if deployed in a real banking environment.
 
 ## Conclusion
 
-This project demonstrates how Machine Learning, NLP, FAISS-based retrieval, RAG, and an LLM can work together to automate banking support.
-
-The final system can understand a customer query, retrieve relevant knowledge, generate a grounded response, identify risk, suggest actions, and detect potentially fraudulent transactions through a Streamlit interface.
+The project demonstrates the integration of NLP, Machine Learning, semantic retrieval and LLM response generation into a unified banking-support dashboard. It assists human agents with evidence-based guidance and potential fraud triage while preserving safe fallback behaviour when reliable information is unavailable.
